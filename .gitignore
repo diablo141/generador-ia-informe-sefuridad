@@ -1,0 +1,79 @@
+# Git Ignore para SecureReport AI
+
+# Dependencias
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build y distribución
+dist/
+build/
+*.min.js
+*.min.css
+
+# Ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Testing
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+.cache/
+.eslintcache
+
+# Backups y temporales
+*.bak
+*.tmp
+*~
+backup/
+
+# Datos sensibles
+data/
+uploads/
+secrets.json
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Archivos generados
+coverage/
+dist/
+build/
+out/
+
+# Documentación generada
+docs/generated/
+site/
+
+# Información personal
+personal-notes.md
+TODO.txt

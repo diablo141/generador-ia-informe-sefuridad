@@ -1,0 +1,409 @@
+/* ============================================ */
+/* RESPONSIVE DESIGN - MOBILE FIRST */
+/* ============================================ */
+
+/* DISPOSITIVOS EXTRA PEQUEÑOS (xs) - < 576px */
+@media (max-width: 575.98px) {
+    :root {
+        --font-size-base: 0.95rem;
+        --font-size-xl: 1.1rem;
+        --font-size-2xl: 1.35rem;
+    }
+
+    .navbar-brand {
+        font-size: var(--font-size-lg);
+    }
+
+    .page-title {
+        font-size: var(--font-size-xl);
+    }
+
+    .main-container {
+        padding: var(--spacing-sm) 0;
+    }
+
+    .page-header {
+        padding: var(--spacing-lg) var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .card-body {
+        padding: var(--spacing-md);
+    }
+
+    .card-report {
+        min-height: 400px;
+    }
+
+    /* Formularios */
+    .form-label {
+        font-size: var(--font-size-xs);
+    }
+
+    .form-control-security {
+        padding: 0.625rem 0.75rem;
+        font-size: 16px; /* Prevenir zoom en iOS */
+    }
+
+    /* Selectores de prioridad */
+    .priority-selector {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    .priority-label {
+        padding: var(--spacing-sm) var(--spacing-xs);
+        font-size: var(--font-size-xs);
+    }
+
+    /* Botones */
+    .btn {
+        font-size: var(--font-size-xs);
+        padding: 0.5rem 1rem;
+    }
+
+    .btn-lg {
+        padding: 0.625rem 1rem;
+        font-size: var(--font-size-sm);
+    }
+
+    /* Layout responsivo */
+    .row {
+        margin-right: calc(var(--spacing-sm) * -1);
+        margin-left: calc(var(--spacing-sm) * -1);
+    }
+
+    .col-lg-6 {
+        padding-right: var(--spacing-sm);
+        padding-left: var(--spacing-sm);
+    }
+
+    /* Informe */
+    .report-item {
+        grid-template-columns: 120px 1fr;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) 0;
+    }
+
+    .report-label {
+        font-size: var(--font-size-xs);
+    }
+
+    .report-title {
+        font-size: var(--font-size-lg);
+    }
+
+    /* List recientes */
+    .incident-item {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .incident-item-type {
+        font-size: var(--font-size-xs);
+    }
+
+    .recent-incidents-list {
+        max-height: 300px;
+    }
+
+    /* Navbar responsive */
+    .navbar-nav {
+        padding-top: var(--spacing-md);
+    }
+
+    .nav-link {
+        padding: var(--spacing-sm) 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Iconos más pequeños en mobile */
+    .fa-2x {
+        font-size: 1.5rem;
+    }
+
+    .fa-4x {
+        font-size: 2rem;
+    }
+
+    /* Toast */
+    .toast {
+        max-width: 90vw;
+        font-size: var(--font-size-sm);
+    }
+
+    .toast-header {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .toast-body {
+        padding: 0.5rem 0.75rem;
+        font-size: var(--font-size-xs);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb-container {
+        padding: var(--spacing-md);
+    }
+
+    .breadcrumb {
+        font-size: var(--font-size-xs);
+    }
+
+    /* Badge */
+    .badge {
+        font-size: var(--font-size-xs);
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Desactivar flex en mobile para cards en columna */
+    .d-flex.gap-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+}
+
+/* DISPOSITIVOS PEQUEÑOS (sm) - 576px - 767px */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .priority-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .card-report {
+        min-height: 500px;
+    }
+
+    .col-lg-6 {
+        margin-bottom: var(--spacing-lg);
+    }
+}
+
+/* DISPOSITIVOS MEDIANOS (md) - 768px - 991px */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .priority-selector {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .row.g-4 > .col-lg-6 {
+        padding-left: var(--spacing-lg);
+        padding-right: var(--spacing-lg);
+    }
+
+    /* Ajustar cards para tablets */
+    .card-form,
+    .card-report {
+        margin-bottom: var(--spacing-lg);
+    }
+}
+
+/* DISPOSITIVOS GRANDES (lg) - 992px o más */
+@media (min-width: 992px) {
+    /* Layout en dos columnas */
+    .row.g-4 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-2xl);
+    }
+
+    /* Cards lado a lado */
+    .col-lg-6 {
+        padding-left: var(--spacing-xl);
+        padding-right: var(--spacing-xl);
+    }
+
+    .card-report {
+        min-height: 700px;
+        position: sticky;
+        top: 100px;
+    }
+}
+
+/* DISPOSITIVOS EXTRA GRANDES (xl) - 1200px o más */
+@media (min-width: 1200px) {
+    :root {
+        --spacing-xl: 2.5rem;
+        --spacing-2xl: 3.5rem;
+    }
+
+    .container-fluid {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        padding: var(--spacing-2xl) var(--spacing-2xl);
+    }
+
+    .card-body {
+        padding: var(--spacing-2xl);
+    }
+
+    .priority-selector {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* MODO OSCURO - Preparado para futura implementación */
+@media (prefers-color-scheme: dark) {
+    /* Mantener estilos de seguridad consistentes */
+    body {
+        background-color: #1a1a1a;
+    }
+
+    .main-container {
+        background: linear-gradient(180deg, #1a1a1a 0%, #252525 100%);
+    }
+
+    .card {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+    }
+
+    .form-control-security,
+    .form-select.form-control-security {
+        background-color: #3a3a3a;
+        color: #e0e0e0;
+        border-color: #555;
+    }
+
+    .form-control-security:focus {
+        background-color: #3a3a3a;
+        color: #e0e0e0;
+    }
+
+    .report-preview {
+        background-color: #2d2d2d;
+        color: #e0e0e0;
+    }
+}
+
+/* IMPRESORAS Y PRINT */
+@media print {
+    body {
+        background-color: white;
+    }
+
+    .main-container {
+        background-color: white;
+        padding: 0;
+        margin: 0;
+    }
+
+    .container-fluid {
+        max-width: 100%;
+    }
+
+    .card {
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .report-preview {
+        page-break-inside: avoid;
+    }
+
+    /* Ocultar elementos innecesarios al imprimir */
+    .btn,
+    .navbar-app,
+    .breadcrumb-container,
+    .page-header,
+    .card-header,
+    .card-footer,
+    [id*="recent"],
+    .modal,
+    .toast-container {
+        display: none !important;
+    }
+}
+
+/* PANTALLAS TÁCTILES */
+@media (hover: none) and (pointer: coarse) {
+    /* Aumentar tamaño de clics en táctil */
+    button,
+    .btn,
+    input[type="radio"],
+    input[type="checkbox"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Eliminar hover en móvil */
+    .btn:hover {
+        transform: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .nav-link:hover {
+        transform: none;
+    }
+}
+
+/* ORIENTACIÓN HORIZONTAL EN DISPOSITIVOS PEQUEÑOS */
+@media (max-height: 600px) and (orientation: landscape) {
+    .main-container {
+        padding: var(--spacing-sm) 0;
+    }
+
+    .page-header {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .card-report {
+        min-height: 400px;
+    }
+
+    .card-body {
+        padding: var(--spacing-md);
+    }
+}
+
+/* SOPORTE PARA PANTALLAS DE ALTA RESOLUCIÓN */
+@media (-webkit-min-device-pixel-ratio: 2) {
+    /* Ajustes para displays retina */
+    .shadow-sm {
+        box-shadow: var(--shadow-sm) !important;
+    }
+
+    .shadow-md {
+        box-shadow: var(--shadow-md) !important;
+    }
+
+    .shadow-lg {
+        box-shadow: var(--shadow-lg) !important;
+    }
+}
+
+/* MODO REDUCIDO DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ALTO CONTRASTE */
+@media (prefers-contrast: more) {
+    .form-control-security,
+    .form-select.form-control-security {
+        border-width: 3px;
+    }
+
+    .btn {
+        border-width: 2px;
+    }
+
+    .card {
+        border: 2px solid var(--color-primary-dark);
+    }
+}
