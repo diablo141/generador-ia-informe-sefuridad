@@ -15,6 +15,7 @@
     <!-- Estilos personalizados -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/ai-styles.css">
 </head>
 <body>
     <!-- ============================================ -->
@@ -40,6 +41,11 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#" id="navReports">
                                 <i class="fas fa-file-pdf me-1"></i>Reportes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="navAIConfig" data-bs-toggle="modal" data-bs-target="#aiConfigModal">
+                                <i class="fas fa-robot me-1"></i>IA
                             </a>
                         </li>
                         <li class="nav-item">
@@ -241,20 +247,29 @@
                                 </div>
 
                                 <!-- Botones de acción -->
-                                <div class="d-flex gap-2">
+                                <div class="d-flex flex-column gap-2">
+                                    <div class="d-flex gap-2">
+                                        <button 
+                                            type="submit" 
+                                            class="btn btn-danger btn-lg flex-grow-1"
+                                            id="generateReportBtn"
+                                        >
+                                            <i class="fas fa-file-pdf me-2"></i>Generar Informe
+                                        </button>
+                                        <button 
+                                            type="reset" 
+                                            class="btn btn-outline-secondary btn-lg"
+                                            id="clearFormBtn"
+                                        >
+                                            <i class="fas fa-redo me-2"></i>Limpiar
+                                        </button>
+                                    </div>
                                     <button 
-                                        type="submit" 
-                                        class="btn btn-danger btn-lg flex-grow-1"
-                                        id="generateReportBtn"
+                                        type="button" 
+                                        class="btn btn-primary btn-lg w-100"
+                                        id="generateAIReportBtn"
                                     >
-                                        <i class="fas fa-file-pdf me-2"></i>Generar Informe
-                                    </button>
-                                    <button 
-                                        type="reset" 
-                                        class="btn btn-outline-secondary btn-lg"
-                                        id="clearFormBtn"
-                                    >
-                                        <i class="fas fa-redo me-2"></i>Limpiar
+                                        <i class="fas fa-robot me-2"></i>Generar Informe IA
                                     </button>
                                 </div>
                             </form>
@@ -299,6 +314,69 @@
                         </div>
                     </div>
 
+                    <!-- Análisis de IA y Resultados -->
+                    <div class="card mt-4 shadow-sm" id="aiResultsCard" style="display:none;">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-robot me-2"></i>Análisis de Inteligencia Artificial
+                                </h5>
+                                <small id="aiProviderBadge" class="badge bg-light text-dark">Proveedor: Mock</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Loader de carga -->
+                            <div id="aiLoadingIndicator" class="text-center py-5" style="display:none;">
+                                <div class="spinner-border text-primary mb-3" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                                <p class="text-muted">Analizando incidente con IA...</p>
+                            </div>
+
+                            <!-- Contenedor de resultados -->
+                            <div id="aiResultsContainer" class="row g-3">
+                                <!-- Aquí se cargarán las 6 tarjetas de análisis -->
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light d-flex gap-2 justify-content-end flex-wrap">
+                            <button 
+                                class="btn btn-sm btn-outline-danger" 
+                                id="downloadAIPdfBtn"
+                                title="Descargar informe en PDF"
+                            >
+                                <i class="fas fa-file-pdf me-1"></i>PDF
+                            </button>
+                            <button 
+                                class="btn btn-sm btn-outline-info" 
+                                id="downloadAIJsonBtn"
+                                title="Descargar análisis en JSON"
+                            >
+                                <i class="fas fa-code me-1"></i>JSON
+                            </button>
+                            <button 
+                                class="btn btn-sm btn-outline-success" 
+                                id="downloadAICsvBtn"
+                                title="Descargar análisis en CSV"
+                            >
+                                <i class="fas fa-table me-1"></i>CSV
+                            </button>
+                            <button 
+                                class="btn btn-sm btn-outline-secondary" 
+                                id="saveToHistoryBtn"
+                                title="Guardar en historial"
+                            >
+                                <i class="fas fa-history me-1"></i>Guardar
+                            </button>
+                            <button 
+                                class="btn btn-sm btn-outline-danger" 
+                                id="closeAIResultsBtn"
+                                title="Cerrar resultados"
+                            >
+                                <i class="fas fa-times me-1"></i>Cerrar
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Lista de incidentes recientes -->
                     <div class="card mt-4 shadow-sm">
                         <div class="card-header bg-dark-security text-white">
@@ -319,6 +397,80 @@
             </div>
         </div>
     </main>
+
+    <!-- ============================================ -->
+    <!-- MODAL: Configuración de IA -->
+    <!-- ============================================ -->
+    <div class="modal fade" id="aiConfigModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-cog me-2"></i>Configuración de Inteligencia Artificial
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <label for="aiProvider" class="form-label">
+                            <i class="fas fa-robot me-1"></i>Proveedor de IA
+                        </label>
+                        <select class="form-select" id="aiProvider">
+                            <option value="mock">🧪 Mock (Prueba sin API)</option>
+                            <option value="openai">🤖 OpenAI GPT</option>
+                            <option value="azure">☁️ Azure OpenAI</option>
+                            <option value="google">🔍 Google Gemini</option>
+                        </select>
+                        <small class="text-muted d-block mt-1">Selecciona el proveedor de IA a usar</small>
+                    </div>
+
+                    <div id="apiKeyContainer">
+                        <label for="apiKey" class="form-label">
+                            <i class="fas fa-key me-1"></i>Clave API
+                        </label>
+                        <input 
+                            type="password" 
+                            class="form-control" 
+                            id="apiKey"
+                            placeholder="Ingresa tu clave API"
+                        >
+                        <small class="text-muted d-block mt-1">Tu clave se guarda solo en el navegador</small>
+                        
+                        <div class="mt-3 alert alert-info d-none" id="apiHelpText"></div>
+                    </div>
+
+                    <div class="form-check mt-3">
+                        <input 
+                            type="checkbox" 
+                            class="form-check-input" 
+                            id="rememberApiKey"
+                            checked
+                        >
+                        <label class="form-check-label" for="rememberApiKey">
+                            Recordar clave en este dispositivo
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button 
+                        type="button" 
+                        class="btn btn-primary" 
+                        id="testConnectionBtn"
+                    >
+                        <i class="fas fa-check-circle me-1"></i>Probar Conexión
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-success" 
+                        id="saveAiConfigBtn"
+                    >
+                        <i class="fas fa-save me-1"></i>Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ============================================ -->
     <!-- MODAL: Cargar IA (Placeholder para API) -->
@@ -368,6 +520,10 @@
     <script src="js/validator.js"></script>
     <script src="js/incidentManager.js"></script>
     <script src="js/reportGenerator.js"></script>
+    <script src="js/aiPromptBuilder.js"></script>
+    <script src="js/aiIntegration.js"></script>
+    <script src="js/pdfGenerator.js"></script>
+    <script src="js/reportHistory.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/app.js"></script>
 </body>

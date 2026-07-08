@@ -1,0 +1,355 @@
+/**
+ * ============================================
+ * AI-STYLES.CSS - Estilos del Módulo de IA
+ * ============================================
+ * Estilos específicos para el módulo de
+ * análisis de inteligencia artificial
+ */
+
+/* ============================================
+   TARJETAS DE ANÁLISIS DE IA
+   ============================================ */
+
+#aiResultsCard {
+    animation: slideInUp 0.3s ease-out;
+}
+
+.card[style*="border-left"] {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card[style*="border-left"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+#aiResultsContainer {
+    min-height: 200px;
+}
+
+#aiResultsContainer .card-body {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+#aiResultsContainer .card-body p {
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+/* ============================================
+   INDICADOR DE CARGA
+   ============================================ */
+
+#aiLoadingIndicator {
+    padding: 40px 20px;
+}
+
+#aiLoadingIndicator .spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+#aiLoadingIndicator p {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   BOTÓN DE GENERAR INFORME IA
+   ============================================ */
+
+#generateAIReportBtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+#generateAIReportBtn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+}
+
+#generateAIReportBtn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+#generateAIReportBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#generateAIReportBtn.loading {
+    position: relative;
+}
+
+#generateAIReportBtn.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    right: 15px;
+    margin-top: -8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   BOTONES DE DESCARGA Y ACCIONES
+   ============================================ */
+
+#aiResultsCard .card-footer button {
+    transition: all 0.2s ease;
+}
+
+#aiResultsCard .card-footer button:hover {
+    transform: translateY(-1px);
+}
+
+#downloadAIPdfBtn {
+    color: #d32f2f;
+}
+
+#downloadAIPdfBtn:hover {
+    background-color: rgba(211, 47, 47, 0.1);
+    border-color: #d32f2f;
+}
+
+#downloadAIJsonBtn {
+    color: #17a2b8;
+}
+
+#downloadAIJsonBtn:hover {
+    background-color: rgba(23, 162, 184, 0.1);
+    border-color: #17a2b8;
+}
+
+#downloadAICsvBtn {
+    color: #28a745;
+}
+
+#downloadAICsvBtn:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: #28a745;
+}
+
+/* ============================================
+   MODAL DE CONFIGURACIÓN DE IA
+   ============================================ */
+
+#aiConfigModal .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+#aiConfigModal .form-label {
+    font-weight: 600;
+    color: #0d1b2a;
+    margin-bottom: 8px;
+}
+
+#aiConfigModal .form-select,
+#aiConfigModal .form-control {
+    border: 1px solid #ddd;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#aiConfigModal .form-select:focus,
+#aiConfigModal .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+#apiHelpText {
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    color: #1976d2;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+#apiHelpText a {
+    color: #1976d2;
+    text-decoration: underline;
+}
+
+#apiHelpText a:hover {
+    color: #1565c0;
+}
+
+#testConnectionBtn,
+#saveAiConfigBtn {
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+#testConnectionBtn:hover,
+#saveAiConfigBtn:hover {
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   TARJETA DE PROVEEDOR
+   ============================================ */
+
+#aiProviderBadge {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.6rem;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* ============================================
+   RESPONSIVE - TARJETAS DE IA
+   ============================================ */
+
+@media (max-width: 991px) {
+    #aiResultsContainer .col-lg-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 575px) {
+    #aiResultsContainer .col-lg-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    #aiResultsCard .card-footer {
+        flex-direction: column;
+    }
+
+    #aiResultsCard .card-footer button {
+        width: 100%;
+        margin-bottom: 0.25rem;
+    }
+
+    #aiResultsCard .card-footer button:last-child {
+        margin-bottom: 0;
+    }
+
+    .card[style*="border-left"] .card-body {
+        max-height: 300px;
+    }
+}
+
+/* ============================================
+   ANIMACIONES Y TRANSICIONES
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#aiResultsContainer .card {
+    animation: slideInDown 0.3s ease-out;
+    animation-fill-mode: both;
+}
+
+#aiResultsContainer .card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+#aiResultsContainer .card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+#aiResultsContainer .card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+#aiResultsContainer .card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+#aiResultsContainer .card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+#aiResultsContainer .card:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+
+#aiResultsContainer .card:focus-within {
+    outline: 2px solid #667eea;
+    outline-offset: -4px;
+}
+
+#aiResultsCard .btn:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   MODO OSCURO (FUTURO)
+   ============================================ */
+
+[data-theme="dark"] #aiResultsContainer .card-body {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #e0e0e0;
+}
+
+[data-theme="dark"] #apiHelpText {
+    background-color: rgba(25, 118, 210, 0.1);
+    color: #64b5f6;
+}
+
+[data-theme="dark"] #aiProviderBadge {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2);
+}

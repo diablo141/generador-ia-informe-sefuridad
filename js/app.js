@@ -30,19 +30,25 @@ class SecureReportAIApp {
             initializeIncidentManager();
             initializeReportGenerator();
 
-            // 2. Inicializar validador
+            // 2. Inicializar módulos de IA
+            initializePromptBuilder();
+            initializeAIIntegration();
+            initializePDFGenerator();
+            initializeReportHistory();
+
+            // 3. Inicializar validador
             initializeFormValidator();
 
-            // 3. Inicializar UI
+            // 4. Inicializar UI
             initializeUI();
 
-            // 4. Configurar event listeners
+            // 5. Configurar event listeners
             this.setupEventListeners();
 
-            // 5. Cargar datos iniciales
+            // 6. Cargar datos iniciales
             await this.loadInitialData();
 
-            // 6. Verificar compatibilidad del navegador
+            // 7. Verificar compatibilidad del navegador
             this.checkBrowserCompatibility();
 
             this.isInitialized = true;
@@ -264,7 +270,12 @@ async function initializeApp() {
             config: CONFIG,
             incidentManager: getIncidentManager(),
             reportGenerator: getReportGenerator(),
-            formValidator: getFormValidator()
+            formValidator: getFormValidator(),
+            // Módulos de IA
+            promptBuilder: getPromptBuilder(),
+            aiIntegration: getAIIntegration(),
+            pdfGenerator: getPDFGenerator(),
+            reportHistory: getReportHistory()
         };
 
         log('Aplicación completamente inicializada', 'info');

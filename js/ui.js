@@ -384,6 +384,474 @@ function updateDashboardStats() {
     // Aquí se pueden actualizar elementos visuales de estadísticas
 }
 
+// ============================================
+// MÓDULO DE INTELIGENCIA ARTIFICIAL - UI
+// ============================================
+
+/**
+ * Renderiza los resultados del análisis de IA
+ * @param {Object} analysis - Análisis generado por IA
+ * @param {string} provider - Proveedor de IA utilizado
+ */
+function renderAIResults(analysis, provider = 'mock') {
+    const container = $('#aiResultsContainer');
+    const card = $('#aiResultsCard');
+    const badge = $('#aiProviderBadge');
+    
+    if (!container || !card) return;
+
+    // Actualizar proveedor
+    if (badge) {
+        setText(badge, `Proveedor: ${provider.toUpperCase()}`);
+    }
+
+    // Mapeo de secciones del análisis a iconos
+    const sections = [
+        {
+            key: 'executiveSummary',
+            title: '📋 Resumen Ejecutivo',
+            icon: 'fa-file-alt',
+            color: '#0d1b2a'
+        },
+        {
+            key: 'riskLevel',
+            title: '⚠️ Clasificación de Riesgo',
+            icon: 'fa-exclamation-triangle',
+            color: '#d32f2f'
+        },
+        {
+            key: 'possibleCauses',
+            title: '🔍 Posibles Causas',
+            icon: 'fa-search',
+            color: '#f57c00'
+        },
+        {
+            key: 'recommendations',
+            title: '🛡️ Recomendaciones',
+            icon: 'fa-shield-alt',
+            color: '#28a745'
+        },
+        {
+            key: 'immediateActions',
+            title: '⚡ Acciones Inmediatas',
+            icon: 'fa-bolt',
+            color: '#003d82'
+        },
+        {
+            key: 'observations',
+            title: '📝 Observaciones',
+            icon: 'fa-sticky-note',
+            color: '#6f42c1'
+        }
+    ];
+
+    // Generar tarjetas
+    const html = sections
+        .filter(section => analysis[section.key])
+        .map(section => {
+            const content = analysis[section.key];
+            return `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0" style="border-left: 4px solid ${section.color}">
+                        <div class="card-header" style="background-color: ${section.color}; color: white;">
+                            <h6 class="mb-0">
+                                <i class="fas ${section.icon} me-2"></i>${section.title}
+                            </h6>
+                        </div>
+                        <div class="card-body p-3" style="overflow-y: auto; max-height: 250px;">
+                            <p class="mb-0 text-justify small">${escapeHTML(content)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        })
+        .join('');
+
+    setHTML(container, html);
+    
+    // Mostrar tarjeta de resultados
+    show(card);
+    log('Resultados de IA renderizados', 'info');
+}
+
+/**
+ * Muestra el indicador de carga
+ */
+function showAILoadingIndicator() {
+    const loader = $('#aiLoadingIndicator');
+    const container = $('#aiResultsContainer');
+    
+    if (loader) show(loader);
+    if (container) setHTML(container, '');
+}
+
+/**
+ * Oculta el indicador de carga
+ */
+function hideAILoadingIndicator() {
+    const loader = $('#aiLoadingIndicator');
+    if (loader) hide(loader);
+}
+
+/**
+ * Cierra los resultados de IA
+ */
+function closeAIResults() {
+    const card = $('#aiResultsCard');
+    if (card) hide(card);
+    setHTML($('#aiResultsContainer'), '');
+}
+
+/**
+ * Abre modal de configuración de IA
+ */
+function openAIConfigModal() {
+    const modal = new bootstrap.Modal($('#aiConfigModal'));
+    const provider = storageGet('ai_provider', 'mock');
+    const apiKey = storageGet('ai_api_key', '');
+    
+    $('#aiProvider').value = provider;
+    $('#apiKey').value = apiKey;
+    
+    updateAPIHelpText();
+    modal.show();
+}
+
+/**
+ * Actualiza el texto de ayuda según el proveedor
+ */
+function updateAPIHelpText() {
+    const provider = $('#aiProvider').value;
+    const helpText = $('#apiHelpText');
+    
+    const helpMessages = {
+        mock: 'Usando proveedor de prueba (no requiere API)',
+        openai: 'Obtén tu clave en: https://platform.openai.com/api-keys',
+        azure: 'Configura Azure OpenAI desde: https://portal.azure.com',
+        google: 'Obtén tu clave en: https://makersuite.google.com/app/apikey'
+    };
+
+    if (provider === 'mock') {
+        hide(helpText);
+    } else {
+        show(helpText);
+        setText(helpText, helpMessages[provider] || '');
+    }
+}
+
+/**
+ * Configura los listeners de IA
+ */
+function initializeAIListeners() {
+    // Botón generar informe IA
+    const generateAIBtn = $('#generateAIReportBtn');
+    if (generateAIBtn) {
+        generateAIBtn.addEventListener('click', async () => {
+            handleGenerateAIReport();
+        });
+    }
+
+    // Botón descargar PDF
+    const downloadPdfBtn = $('#downloadAIPdfBtn');
+    if (downloadPdfBtn) {
+        downloadPdfBtn.addEventListener('click', () => {
+            handleDownloadAIPDF();
+        });
+    }
+
+    // Botón descargar JSON
+    const downloadJsonBtn = $('#downloadAIJsonBtn');
+    if (downloadJsonBtn) {
+        downloadJsonBtn.addEventListener('click', () => {
+            handleDownloadAIJSON();
+        });
+    }
+
+    // Botón descargar CSV
+    const downloadCsvBtn = $('#downloadAICsvBtn');
+    if (downloadCsvBtn) {
+        downloadCsvBtn.addEventListener('click', () => {
+            handleDownloadAICSV();
+        });
+    }
+
+    // Botón guardar al historial
+    const saveHistoryBtn = $('#saveToHistoryBtn');
+    if (saveHistoryBtn) {
+        saveHistoryBtn.addEventListener('click', () => {
+            handleSaveToHistory();
+        });
+    }
+
+    // Botón cerrar resultados
+    const closeBtn = $('#closeAIResultsBtn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            closeAIResults();
+        });
+    }
+
+    // Modal de configuración
+    const aiProvider = $('#aiProvider');
+    if (aiProvider) {
+        aiProvider.addEventListener('change', () => {
+            updateAPIHelpText();
+        });
+    }
+
+    const testConnectionBtn = $('#testConnectionBtn');
+    if (testConnectionBtn) {
+        testConnectionBtn.addEventListener('click', async () => {
+            await handleTestAIConnection();
+        });
+    }
+
+    const saveConfigBtn = $('#saveAiConfigBtn');
+    if (saveConfigBtn) {
+        saveConfigBtn.addEventListener('click', () => {
+            handleSaveAIConfig();
+        });
+    }
+
+    log('AI Listeners inicializados', 'info');
+}
+
+/**
+ * Maneja la generación de informe IA
+ */
+async function handleGenerateAIReport() {
+    // Validar formulario
+    if (!formValidator.validateAll()) {
+        showNotification('Por favor completa todos los campos', 'error');
+        return;
+    }
+
+    const formData = formValidator.getFormData();
+    if (!formData) return;
+
+    // Crear objeto incidente
+    const incident = {
+        id: `INC-${Date.now()}`,
+        date: formData.date,
+        time: formData.time,
+        location: formData.location,
+        type: formData.type,
+        description: formData.description,
+        operator: formData.operator,
+        priority: formData.priority
+    };
+
+    // Mostrar loader
+    showAILoadingIndicator();
+    
+    try {
+        // Obtener proveedor configurado
+        const provider = storageGet('ai_provider', 'mock');
+        const apiKey = storageGet('ai_api_key', '');
+
+        // Inicializar integración de IA
+        const aiIntegration = getAIIntegration();
+        if (apiKey && provider !== 'mock') {
+            aiIntegration.switchProvider(provider, apiKey);
+        }
+
+        // Generar análisis
+        const analysis = await aiIntegration.analyzeIncident(incident);
+        
+        if (!analysis) {
+            throw new Error('No se recibió respuesta del análisis');
+        }
+
+        // Renderizar resultados
+        renderAIResults(analysis, provider);
+        hideAILoadingIndicator();
+
+        // Guardar datos para descargas
+        window.currentAIAnalysis = {
+            incident: incident,
+            analysis: analysis,
+            provider: provider,
+            timestamp: new Date().toISOString()
+        };
+
+        showNotification(`Análisis completado con ${provider.toUpperCase()}`, 'success');
+        
+    } catch (error) {
+        console.error('Error en análisis IA:', error);
+        hideAILoadingIndicator();
+        showNotification(`Error: ${error.message}`, 'error');
+    }
+}
+
+/**
+ * Descarga el PDF del análisis IA
+ */
+function handleDownloadAIPDF() {
+    if (!window.currentAIAnalysis) {
+        showNotification('No hay análisis para descargar', 'warning');
+        return;
+    }
+
+    try {
+        const { incident, analysis } = window.currentAIAnalysis;
+        const pdfGenerator = getPDFGenerator();
+        pdfGenerator.generateCompletePDF(incident, analysis);
+    } catch (error) {
+        console.error('Error descargando PDF:', error);
+        showNotification('Error al descargar PDF', 'error');
+    }
+}
+
+/**
+ * Descarga el JSON del análisis IA
+ */
+function handleDownloadAIJSON() {
+    if (!window.currentAIAnalysis) {
+        showNotification('No hay análisis para descargar', 'warning');
+        return;
+    }
+
+    try {
+        const { incident, analysis } = window.currentAIAnalysis;
+        const pdfGenerator = getPDFGenerator();
+        pdfGenerator.exportJSON(incident, analysis);
+        showNotification('JSON descargado correctamente', 'success');
+    } catch (error) {
+        console.error('Error descargando JSON:', error);
+        showNotification('Error al descargar JSON', 'error');
+    }
+}
+
+/**
+ * Descarga el CSV del análisis IA
+ */
+function handleDownloadAICSV() {
+    if (!window.currentAIAnalysis) {
+        showNotification('No hay análisis para descargar', 'warning');
+        return;
+    }
+
+    try {
+        const { incident, analysis } = window.currentAIAnalysis;
+        const pdfGenerator = getPDFGenerator();
+        pdfGenerator.exportCSV(incident, analysis);
+        showNotification('CSV descargado correctamente', 'success');
+    } catch (error) {
+        console.error('Error descargando CSV:', error);
+        showNotification('Error al descargar CSV', 'error');
+    }
+}
+
+/**
+ * Guarda el análisis en el historial
+ */
+function handleSaveToHistory() {
+    if (!window.currentAIAnalysis) {
+        showNotification('No hay análisis para guardar', 'warning');
+        return;
+    }
+
+    try {
+        const { incident, analysis, provider } = window.currentAIAnalysis;
+        const history = getReportHistory();
+        
+        const report = history.addReport(incident, analysis, {
+            aiProvider: provider
+        });
+
+        if (report) {
+            showNotification(`Análisis guardado en historial (${report.id})`, 'success');
+        } else {
+            showNotification('Error al guardar en historial', 'error');
+        }
+    } catch (error) {
+        console.error('Error guardando en historial:', error);
+        showNotification('Error al guardar en historial', 'error');
+    }
+}
+
+/**
+ * Prueba conexión con proveedor IA
+ */
+async function handleTestAIConnection() {
+    const provider = $('#aiProvider').value;
+    const apiKey = $('#apiKey').value;
+    
+    if (provider === 'mock') {
+        showNotification('Proveedor de prueba listo', 'success');
+        return;
+    }
+
+    if (!apiKey.trim()) {
+        showNotification('Por favor ingresa una clave API', 'error');
+        return;
+    }
+
+    const testBtn = $('#testConnectionBtn');
+    const originalText = testBtn.innerHTML;
+    setButtonLoading(testBtn, true, originalText);
+
+    try {
+        const aiIntegration = new AIIntegration(provider, apiKey);
+        const isConfigured = aiIntegration.isConfigured();
+        
+        if (isConfigured) {
+            const isValid = await aiIntegration.validateConnection();
+            if (isValid) {
+                showNotification(`Conexión exitosa con ${provider.toUpperCase()}`, 'success');
+            } else {
+                showNotification('No se pudo validar la conexión', 'error');
+            }
+        } else {
+            showNotification('API Key no válida', 'error');
+        }
+    } catch (error) {
+        console.error('Error probando conexión:', error);
+        showNotification(`Error: ${error.message}`, 'error');
+    } finally {
+        setButtonLoading(testBtn, false, originalText);
+    }
+}
+
+/**
+ * Guarda la configuración de IA
+ */
+function handleSaveAIConfig() {
+    const provider = $('#aiProvider').value;
+    const apiKey = $('#apiKey').value;
+    const rememberKey = $('#rememberApiKey').checked;
+
+    if (!provider) {
+        showNotification('Selecciona un proveedor', 'error');
+        return;
+    }
+
+    if (provider !== 'mock' && !apiKey.trim()) {
+        showNotification('Ingresa una clave API', 'error');
+        return;
+    }
+
+    try {
+        storageSet('ai_provider', provider);
+        
+        if (rememberKey && provider !== 'mock') {
+            storageSet('ai_api_key', apiKey);
+        } else if (!rememberKey) {
+            storageClear('ai_api_key');
+        }
+
+        showNotification('Configuración guardada', 'success');
+        
+        // Cerrar modal
+        const modal = bootstrap.Modal.getInstance($('#aiConfigModal'));
+        if (modal) modal.hide();
+
+    } catch (error) {
+        console.error('Error guardando configuración:', error);
+        showNotification('Error al guardar configuración', 'error');
+    }
+}
+
 /**
  * Inicializa la interfaz completa
  */
@@ -391,6 +859,7 @@ function initializeUI() {
     log('Inicializando interfaz de usuario', 'info');
     
     initializeUIListeners();
+    initializeAIListeners();
     clearReportPreview();
     updateRecentIncidentsList();
     updateDashboardStats();
